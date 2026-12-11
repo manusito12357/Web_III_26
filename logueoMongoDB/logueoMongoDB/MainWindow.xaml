@@ -1,0 +1,235 @@
+﻿<Window x:Class="logueoMongoDB.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Logueo MongoDB"
+        Width="900"
+        Height="540"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.Resources>
+
+        <SolidColorBrush x:Key="MongoGreen" Color="#00ED64"/>
+        <SolidColorBrush x:Key="Dark" Color="#0B0F0D"/>
+        <SolidColorBrush x:Key="DarkPanel" Color="#111614"/>
+        <SolidColorBrush x:Key="Input" Color="#181E1B"/>
+        <SolidColorBrush x:Key="Border" Color="#2A342F"/>
+        <SolidColorBrush x:Key="White" Color="#F1F4F2"/>
+        <SolidColorBrush x:Key="Gray" Color="#8B9690"/>
+
+        <Style x:Key="MongoInput" TargetType="TextBox">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Background" Value="{StaticResource Input}"/>
+            <Setter Property="Foreground" Value="{StaticResource White}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Border}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="InputBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="2"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="InputBorder"
+                                        Property="BorderBrush"
+                                        Value="{StaticResource MongoGreen}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MongoPassword" TargetType="PasswordBox">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Background" Value="{StaticResource Input}"/>
+            <Setter Property="Foreground" Value="{StaticResource White}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Border}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="PasswordBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="2"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="PasswordBorder"
+                                        Property="BorderBrush"
+                                        Value="{StaticResource MongoGreen}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MongoButton" TargetType="Button">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Background" Value="{StaticResource MongoGreen}"/>
+            <Setter Property="Foreground" Value="#061008"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="7">
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#19F477"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.75"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CloseButton" TargetType="Button">
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#7D8882"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Border Margin="15"
+            Background="{StaticResource Dark}"
+            CornerRadius="16">
+
+        <Grid>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="45*"/>
+                <ColumnDefinition Width="55*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="#0F1512"
+                    CornerRadius="16,0,0,16">
+
+                <Grid>
+
+                    <Border Width="270"
+                            Height="270"
+                            Background="#0B100E"
+                            BorderBrush="#26312B"
+                            BorderThickness="1"
+                            CornerRadius="15"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                        <Image Source="C:\Users\HP VICTUS CORE i5\Downloads\mongodb-removebg-preview.png"
+                               Stretch="Uniform"
+                               Margin="20"/>
+
+                    </Border>
+
+                </Grid>
+
+            </Border>
+
+            <Grid Grid.Column="1"
+                  Background="{StaticResource DarkPanel}">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="45"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Button Grid.Row="0"
+                        Content="✕"
+                        Style="{StaticResource CloseButton}"
+                        HorizontalAlignment="Right"
+                        Margin="0,5,8,0"/>
+
+                <StackPanel Grid.Row="1"
+                            Width="320"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                    <TextBlock Text="Iniciar sesión"
+                               Foreground="{StaticResource White}"
+                               FontSize="29"
+                               FontWeight="Bold"/>
+
+                    <TextBlock Text="Ingresa tu usuario y contraseña"
+                               Foreground="{StaticResource Gray}"
+                               FontSize="13"
+                               Margin="0,7,0,30"/>
+
+                    <TextBlock Text="USUARIO"
+                               Foreground="{StaticResource Gray}"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,7"/>
+
+                    <TextBox x:Name="UsernameTextBox"
+                             Style="{StaticResource MongoInput}"/>
+
+                    <TextBlock Text="CONTRASEÑA"
+                               Foreground="{StaticResource Gray}"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Margin="0,20,0,7"/>
+
+                    <PasswordBox x:Name="PasswordBox"
+                                 Style="{StaticResource MongoPassword}"/>
+
+                    <Button Content="INICIAR SESIÓN"
+                            Style="{StaticResource MongoButton}"
+                            Margin="0,28,0,0"
+                            Click="btnLogin_click"/>
+
+                    <Button 
+                        Content="Salir"
+                        Style="{StaticResource MongoButton}"
+                        Margin="0,28,0,0"
+                        Click="btnClose_Click"/>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Grid>
+
+    </Border>
+
+</Window>

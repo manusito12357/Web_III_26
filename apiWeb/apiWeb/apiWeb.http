@@ -1,6 +1,0 @@
-@apiWeb_HostAddress = http://localhost:5090
-
-GET {{apiWeb_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
